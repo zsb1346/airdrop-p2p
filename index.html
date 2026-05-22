@@ -43,7 +43,6 @@ html_content = '''<!DOCTYPE html>
             line-height: 1.5;
         }
 
-        /* ===== 顶部 Logo ===== */
         .brand {
             display: flex;
             align-items: center;
@@ -58,14 +57,9 @@ html_content = '''<!DOCTYPE html>
             display: flex; align-items: center; justify-content: center;
             font-size: 18px;
         }
-        .brand-text {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
+        .brand-text { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
         .brand-text span { color: var(--accent); }
 
-        /* ===== 角色选择卡片 ===== */
         .role-selector {
             display: flex;
             gap: 12px;
@@ -105,7 +99,6 @@ html_content = '''<!DOCTYPE html>
         .role-btn.active .role-icon { opacity: 1; }
         .role-btn .role-label { font-size: 13px; font-weight: 400; }
 
-        /* ===== 主卡片 ===== */
         .card {
             width: 100%;
             max-width: 440px;
@@ -116,11 +109,10 @@ html_content = '''<!DOCTYPE html>
             box-shadow: var(--shadow);
         }
 
-        /* ===== 房间号输入 ===== */
         .input-group {
             display: flex;
             gap: 10px;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
         .room-input {
             flex: 1;
@@ -170,7 +162,13 @@ html_content = '''<!DOCTYPE html>
         }
         .btn-secondary:hover { background: var(--border); color: var(--text-primary); }
 
-        /* ===== 拖拽区 ===== */
+        .nickname-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .nickname-row .room-input { flex: 1; }
+
         .dropzone {
             border: 2px dashed var(--border);
             border-radius: var(--radius);
@@ -198,23 +196,66 @@ html_content = '''<!DOCTYPE html>
             background: var(--accent-dim);
             transform: scale(1.05);
         }
-        .dropzone .dz-title {
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-primary);
-            margin-bottom: 4px;
-        }
-        .dropzone .dz-sub {
-            font-size: 13px;
+        .dropzone .dz-title { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+        .dropzone .dz-sub { font-size: 13px; color: var(--text-muted); }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
             color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            margin-top: 4px;
         }
 
-        /* ===== 文件列表 ===== */
+        .peer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 16px;
+            max-height: 160px;
+            overflow-y: auto;
+        }
+        .peer-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+        .peer-avatar {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+        .peer-name { flex: 1; font-weight: 500; }
+        .peer-status {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: var(--accent-dim);
+            color: var(--accent-text);
+            font-weight: 600;
+        }
+        .peer-status.offline {
+            background: rgba(239,68,68,0.12);
+            color: var(--danger);
+        }
+
         .file-list {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 320px;
+            max-height: 280px;
             overflow-y: auto;
             margin-bottom: 16px;
         }
@@ -288,7 +329,6 @@ html_content = '''<!DOCTYPE html>
             color: var(--danger);
         }
 
-        /* ===== 状态栏 ===== */
         .status-bar {
             background: var(--bg);
             border: 1px solid var(--border);
@@ -310,7 +350,6 @@ html_content = '''<!DOCTYPE html>
         .status-bar .status-dot.error { background: var(--danger); box-shadow: 0 0 8px rgba(239,68,68,0.4); }
         .status-bar .status-dot.waiting { background: #f59e0b; box-shadow: 0 0 8px rgba(245,158,11,0.3); }
 
-        /* ===== 接收端保存按钮 ===== */
         .save-btn {
             padding: 6px 12px;
             border-radius: 6px;
@@ -332,66 +371,38 @@ html_content = '''<!DOCTYPE html>
             cursor: not-allowed;
         }
 
-        /* ===== 连接信息 ===== */
-        .conn-info {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 16px;
-            padding: 8px 12px;
-            background: var(--bg);
-            border-radius: var(--radius-sm);
-        }
-        .conn-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: 600;
-        }
-        .conn-badge.green { background: var(--accent-dim); color: var(--accent-text); }
-        .conn-badge.blue { background: var(--accent-blue-dim); color: var(--accent-blue); }
-
-        /* ===== 页脚 ===== */
-        .footer {
-            margin-top: auto;
-            padding-top: 32px;
-            text-align: center;
-            font-size: 12px;
-            color: var(--text-muted);
-        }
-        .footer a { color: var(--text-secondary); text-decoration: none; }
-        .footer a:hover { color: var(--text-primary); }
-
-        /* ===== 隐藏 ===== */
         .hidden { display: none !important; }
 
-        /* ===== 滚动条 ===== */
         ::-webkit-scrollbar { width: 4px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
 
-        /* ===== 动画 ===== */
         @keyframes pulse {
             0%, 100% { opacity: 1; }
             50% { opacity: 0.5; }
         }
         .pulse { animation: pulse 2s infinite; }
+
+        .tip-box {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        .tip-box strong { color: var(--accent-blue); }
     </style>
 </head>
 <body>
 
-    <!-- Brand -->
     <div class="brand">
         <div class="brand-icon">📡</div>
         <div class="brand-text">Air<span>Drop</span></div>
     </div>
 
-    <!-- Role Selector -->
     <div class="role-selector">
         <button class="role-btn" id="roleSender" onclick="switchRole('sender')">
             <span class="role-icon">⬆️</span>
@@ -405,18 +416,25 @@ html_content = '''<!DOCTYPE html>
         </button>
     </div>
 
-    <!-- Main Card -->
     <div class="card" id="mainCard">
         <!-- Sender View -->
         <div id="senderView" class="hidden">
+            <div class="nickname-row">
+                <input type="text" id="senderName" class="room-input" placeholder="你的昵称 (如: 小明)" autocomplete="off" maxlength="16">
+            </div>
             <div class="input-group">
                 <input type="text" id="senderRoom" class="room-input" placeholder="房间号 (如: room123)" autocomplete="off" maxlength="32">
                 <button class="btn btn-primary" id="senderConnectBtn" onclick="senderConnect()">⚡ 创建房间</button>
             </div>
-            <div class="conn-info hidden" id="senderConnInfo">
-                <span class="conn-badge green" id="senderBadge">● 等待连接</span>
-                <span id="senderConnText">0 个接收端已连接</span>
+
+            <div class="section-title">已连接设备</div>
+            <div class="peer-list" id="senderPeerList">
+                <div class="peer-item" style="opacity:0.5">
+                    <div class="peer-avatar" style="background:var(--border)">?</div>
+                    <div class="peer-name" style="color:var(--text-muted)">暂无设备连接</div>
+                </div>
             </div>
+
             <div class="dropzone" id="dropZone">
                 <div class="dz-icon">📁</div>
                 <div class="dz-title">拖拽文件到此处</div>
@@ -432,14 +450,28 @@ html_content = '''<!DOCTYPE html>
 
         <!-- Receiver View -->
         <div id="receiverView" class="hidden">
+            <div class="nickname-row">
+                <input type="text" id="receiverName" class="room-input" placeholder="你的昵称 (如: 小红)" autocomplete="off" maxlength="16">
+            </div>
             <div class="input-group">
                 <input type="text" id="receiverRoom" class="room-input" placeholder="输入发送端的房间号" autocomplete="off" maxlength="32">
                 <button class="btn btn-primary" id="receiverConnectBtn" onclick="receiverConnect()">⤓ 加入房间</button>
             </div>
-            <div class="conn-info hidden" id="receiverConnInfo">
-                <span class="conn-badge blue" id="receiverBadge">● 已连接</span>
-                <span>等待接收文件...</span>
+
+            <div class="tip-box" id="receiverTip">
+                <strong>💡 提示：</strong>如果长时间显示"正在连接"，说明双方网络无法直接打通（NAT 限制）。<br>
+                请确保发送端和接收端在同一 WiFi 下，或都使用移动数据。
             </div>
+
+            <div class="section-title">连接信息</div>
+            <div class="peer-list" id="receiverPeerList">
+                <div class="peer-item" style="opacity:0.5">
+                    <div class="peer-avatar" style="background:var(--border)">?</div>
+                    <div class="peer-name" style="color:var(--text-muted)">未连接</div>
+                    <div class="peer-status offline">离线</div>
+                </div>
+            </div>
+
             <div class="file-list" id="receiverFileList"></div>
             <div class="status-bar" id="receiverStatus">
                 <span class="status-dot"></span>
@@ -448,9 +480,8 @@ html_content = '''<!DOCTYPE html>
         </div>
     </div>
 
-    <!-- Footer -->
-    <div class="footer">
-        P2P 端到端加密传输 · 文件不经过服务器 · <a href="#" onclick="location.reload()">刷新页面</a>
+    <div class="footer" style="margin-top:auto; padding-top:32px; text-align:center; font-size:12px; color:var(--text-muted);">
+        P2P 端到端加密 · 文件不经过服务器 · <a href="#" onclick="location.reload()" style="color:var(--text-secondary); text-decoration:none;">刷新页面</a>
     </div>
 
     <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
@@ -458,40 +489,39 @@ html_content = '''<!DOCTYPE html>
     (function() {
         'use strict';
 
-        // ============ 状态 ============
         let currentRole = null;
         let peer = null;
-        let connections = {};     // sender: peerId -> DataConnection
-        let activeConn = null;    // receiver: DataConnection
+        let connections = {};       // sender: peerId -> { conn, nickname, rowId }
+        let activeConn = null;        // receiver: DataConnection
+        let myNickname = '';
         let currentRoom = null;
-        let receivingMap = new Map(); // fileName -> { chunks, receivedBytes, total, mime, rowId, blobUrl, completed }
+        let receivingMap = new Map();
         let senderFileCounter = 0;
         let receiverFileCounter = 0;
+        let senderPeerCounter = 0;
 
-        // ============ DOM 引用 ============
         const els = {
             roleSender: document.getElementById('roleSender'),
             roleReceiver: document.getElementById('roleReceiver'),
             senderView: document.getElementById('senderView'),
             receiverView: document.getElementById('receiverView'),
+            senderName: document.getElementById('senderName'),
             senderRoom: document.getElementById('senderRoom'),
             senderConnectBtn: document.getElementById('senderConnectBtn'),
-            senderConnInfo: document.getElementById('senderConnInfo'),
-            senderBadge: document.getElementById('senderBadge'),
-            senderConnText: document.getElementById('senderConnText'),
+            senderPeerList: document.getElementById('senderPeerList'),
             dropZone: document.getElementById('dropZone'),
             fileInput: document.getElementById('fileInput'),
             senderFileList: document.getElementById('senderFileList'),
             senderStatus: document.getElementById('senderStatus'),
+            receiverName: document.getElementById('receiverName'),
             receiverRoom: document.getElementById('receiverRoom'),
             receiverConnectBtn: document.getElementById('receiverConnectBtn'),
-            receiverConnInfo: document.getElementById('receiverConnInfo'),
-            receiverBadge: document.getElementById('receiverBadge'),
+            receiverPeerList: document.getElementById('receiverPeerList'),
             receiverFileList: document.getElementById('receiverFileList'),
             receiverStatus: document.getElementById('receiverStatus'),
+            receiverTip: document.getElementById('receiverTip'),
         };
 
-        // ============ 工具函数 ============
         function formatSize(bytes) {
             if (bytes < 1024) return bytes + ' B';
             if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
@@ -505,7 +535,7 @@ html_content = '''<!DOCTYPE html>
             return div.innerHTML;
         }
 
-        function setStatus(el, text, type = 'normal') {
+        function setStatus(el, text, type) {
             const dot = el.querySelector('.status-dot');
             const span = el.querySelector('span:last-child');
             span.textContent = text;
@@ -530,6 +560,11 @@ html_content = '''<!DOCTYPE html>
             return map[ext] || '📎';
         }
 
+        function getInitials(name) {
+            if (!name) return '?';
+            return name.slice(0, 2).toUpperCase();
+        }
+
         // ============ 角色切换 ============
         window.switchRole = function(role) {
             currentRole = role;
@@ -537,37 +572,76 @@ html_content = '''<!DOCTYPE html>
             els.roleReceiver.classList.toggle('active', role === 'receiver');
             els.senderView.classList.toggle('hidden', role !== 'sender');
             els.receiverView.classList.toggle('hidden', role !== 'receiver');
-
-            // 清理之前的连接
             cleanupPeer();
-
             if (role === 'sender') {
-                setStatus(els.senderStatus, '输入房间号并创建房间');
-                els.senderConnInfo.classList.add('hidden');
+                setStatus(els.senderStatus, '输入昵称和房间号', '');
+                renderSenderPeerList();
             } else {
-                setStatus(els.receiverStatus, '输入房间号并加入');
-                els.receiverConnInfo.classList.add('hidden');
+                setStatus(els.receiverStatus, '输入昵称和房间号', '');
+                renderReceiverPeerList(null);
             }
         };
 
         function cleanupPeer() {
-            if (peer) {
-                peer.destroy();
-                peer = null;
-            }
+            if (peer) { peer.destroy(); peer = null; }
             connections = {};
             activeConn = null;
             currentRoom = null;
             receivingMap.clear();
+            senderPeerCounter = 0;
         }
 
-        // ============ 发送端 ============
-        window.senderConnect = function() {
-            const room = els.senderRoom.value.trim();
-            if (!room) {
-                setStatus(els.senderStatus, '请输入房间号', 'error');
+        // ============ 发送端：设备列表渲染 ============
+        function renderSenderPeerList() {
+            const ids = Object.keys(connections);
+            if (ids.length === 0) {
+                els.senderPeerList.innerHTML = `
+                    <div class="peer-item" style="opacity:0.5">
+                        <div class="peer-avatar" style="background:var(--border)">?</div>
+                        <div class="peer-name" style="color:var(--text-muted)">暂无设备连接</div>
+                    </div>`;
                 return;
             }
+            els.senderPeerList.innerHTML = ids.map(id => {
+                const c = connections[id];
+                const name = c.nickname || '未知设备';
+                const initials = getInitials(name);
+                return `
+                    <div class="peer-item" id="peer_${c.rowId}">
+                        <div class="peer-avatar">${initials}</div>
+                        <div class="peer-name">${escapeHtml(name)}</div>
+                        <div class="peer-status">在线</div>
+                    </div>`;
+            }).join('');
+        }
+
+        // ============ 接收端：设备列表渲染 ============
+        function renderReceiverPeerList(nickname, status) {
+            if (!nickname) {
+                els.receiverPeerList.innerHTML = `
+                    <div class="peer-item" style="opacity:0.5">
+                        <div class="peer-avatar" style="background:var(--border)">?</div>
+                        <div class="peer-name" style="color:var(--text-muted)">未连接</div>
+                        <div class="peer-status offline">离线</div>
+                    </div>`;
+                return;
+            }
+            const st = status === 'online' ? '在线' : '离线';
+            const cls = status === 'online' ? 'peer-status' : 'peer-status offline';
+            els.receiverPeerList.innerHTML = `
+                <div class="peer-item">
+                    <div class="peer-avatar">${getInitials(nickname)}</div>
+                    <div class="peer-name">${escapeHtml(nickname)} (发送端)</div>
+                    <div class="${cls}">${st}</div>
+                </div>`;
+        }
+
+        // ============ 发送端连接 ============
+        window.senderConnect = function() {
+            const room = els.senderRoom.value.trim();
+            const name = els.senderName.value.trim() || '发送端';
+            if (!room) { setStatus(els.senderStatus, '请输入房间号', 'error'); return; }
+            myNickname = name;
             cleanupPeer();
             currentRoom = room;
 
@@ -580,59 +654,62 @@ html_content = '''<!DOCTYPE html>
                 port: 443,
                 secure: true,
                 path: '/',
-                config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }
+                config: {
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' },
+                    ]
+                }
             });
 
             peer.on('open', () => {
                 els.senderConnectBtn.disabled = false;
                 els.senderConnectBtn.textContent = '⚡ 重新创建';
-                setStatus(els.senderStatus, `房间「${room}」已就绪，等待接收端加入`, 'active');
-                els.senderConnInfo.classList.remove('hidden');
-                updateSenderConnInfo();
+                setStatus(els.senderStatus, `房间「${room}」已就绪，等待接收端`, 'active');
             });
 
             peer.on('connection', (conn) => {
-                connections[conn.peer] = conn;
-                updateSenderConnInfo();
-                setStatus(els.senderStatus, `接收端已连接 (${Object.keys(connections).length})，可以发送文件了`, 'active');
+                const rowId = `sp_${++senderPeerCounter}`;
+                connections[conn.peer] = { conn, nickname: null, rowId };
+
+                // 发送自己的昵称
+                conn.on('open', () => {
+                    conn.send({ type: 'handshake', nickname: myNickname, role: 'sender' });
+                });
+
+                conn.on('data', (data) => {
+                    if (data.type === 'handshake') {
+                        connections[conn.peer].nickname = data.nickname || '未知设备';
+                        renderSenderPeerList();
+                        setStatus(els.senderStatus, `「${connections[conn.peer].nickname}」已加入，可以发送文件了`, 'active');
+                    }
+                });
 
                 conn.on('close', () => {
+                    const n = connections[conn.peer]?.nickname;
                     delete connections[conn.peer];
-                    updateSenderConnInfo();
+                    renderSenderPeerList();
                     const count = Object.keys(connections).length;
-                    setStatus(els.senderStatus, count > 0 ? `一个接收端已断开，剩余 ${count} 个` : '所有接收端已断开', count > 0 ? 'active' : 'waiting');
+                    setStatus(els.senderStatus, count > 0 ? `「${n || '设备'}」已断开，剩余 ${count} 个` : '所有接收端已断开', count > 0 ? 'active' : 'waiting');
                 });
 
                 conn.on('error', (err) => {
-                    console.error('Connection error:', err);
+                    console.error('Conn error:', err);
                     delete connections[conn.peer];
-                    updateSenderConnInfo();
+                    renderSenderPeerList();
                 });
             });
 
             peer.on('error', (err) => {
                 els.senderConnectBtn.disabled = false;
                 els.senderConnectBtn.textContent = '⚡ 创建房间';
-                if (err.type === 'unavailable-id') {
-                    setStatus(els.senderStatus, '房间号已被占用，请更换', 'error');
-                } else if (err.type === 'network' || err.type === 'disconnected') {
-                    setStatus(els.senderStatus, '网络连接失败，请检查网络', 'error');
-                } else {
-                    setStatus(els.senderStatus, `错误: ${err.type}`, 'error');
-                }
+                if (err.type === 'unavailable-id') setStatus(els.senderStatus, '房间号已被占用，请更换', 'error');
+                else if (err.type === 'network' || err.type === 'disconnected') setStatus(els.senderStatus, '网络连接失败', 'error');
+                else setStatus(els.senderStatus, `错误: ${err.type}`, 'error');
             });
         };
 
-        function updateSenderConnInfo() {
-            const count = Object.keys(connections).length;
-            els.senderConnText.textContent = `${count} 个接收端已连接`;
-            els.senderBadge.textContent = count > 0 ? '● 在线' : '● 等待连接';
-            els.senderBadge.className = count > 0 ? 'conn-badge green' : 'conn-badge';
-            els.senderBadge.style.background = count > 0 ? '' : 'var(--surface-hover)';
-            els.senderBadge.style.color = count > 0 ? '' : 'var(--text-muted)';
-        }
-
-        // 发送端：添加文件行
+        // ============ 发送端：文件传输 ============
         function addSenderFileRow(name, size, peerCount) {
             const id = `sf_${++senderFileCounter}`;
             const div = document.createElement('div');
@@ -658,57 +735,33 @@ html_content = '''<!DOCTYPE html>
                     const badge = document.getElementById(`badge_${id}`);
                     if (fill) fill.style.width = pct + '%';
                     if (badge) {
-                        if (pct >= 100) {
-                            badge.textContent = '✓ 完成';
-                            badge.classList.add('done');
-                        } else {
-                            badge.textContent = Math.floor(pct) + '%';
-                        }
+                        if (pct >= 100) { badge.textContent = '✓ 完成'; badge.classList.add('done'); }
+                        else { badge.textContent = Math.floor(pct) + '%'; }
                     }
                 },
                 setError(msg) {
                     const badge = document.getElementById(`badge_${id}`);
-                    if (badge) {
-                        badge.textContent = msg;
-                        badge.classList.add('error');
-                    }
+                    if (badge) { badge.textContent = msg; badge.classList.add('error'); }
                 }
             };
         }
 
-        // 发送端：发送文件（修复并发 bug）
         function sendFileToAll(file) {
-            const peerIds = Object.keys(connections);
+            const peerIds = Object.keys(connections).filter(id => connections[id].conn && connections[id].conn.open);
             if (peerIds.length === 0) {
-                setStatus(els.senderStatus, '没有接收端连接，请先等待对方加入', 'waiting');
+                setStatus(els.senderStatus, '没有接收端连接', 'waiting');
                 return false;
             }
-
             const row = addSenderFileRow(file.name, file.size, peerIds.length);
             const chunkSize = 16384;
             let completedCount = 0;
             const totalPeers = peerIds.length;
 
             peerIds.forEach(peerId => {
-                const conn = connections[peerId];
-                if (!conn || !conn.open) {
-                    completedCount++;
-                    if (completedCount === totalPeers) {
-                        row.setProgress(100);
-                    }
-                    return;
-                }
-
-                // 每个接收端独立维护 offset
+                const conn = connections[peerId].conn;
                 let offset = 0;
 
-                // 先发送文件信息
-                conn.send({
-                    type: 'file-info',
-                    name: file.name,
-                    size: file.size,
-                    mime: file.type || 'application/octet-stream'
-                });
+                conn.send({ type: 'file-info', name: file.name, size: file.size, mime: file.type || 'application/octet-stream' });
 
                 function sendNextChunk() {
                     if (offset >= file.size) {
@@ -719,29 +772,15 @@ html_content = '''<!DOCTYPE html>
                         }
                         return;
                     }
-
                     const end = Math.min(offset + chunkSize, file.size);
                     const chunk = file.slice(offset, end);
                     const reader = new FileReader();
-
                     reader.onload = (e) => {
-                        conn.send({
-                            type: 'file-chunk',
-                            name: file.name,
-                            data: e.target.result,
-                            offset: offset,
-                            total: file.size
-                        });
-
+                        conn.send({ type: 'file-chunk', name: file.name, data: e.target.result, offset, total: file.size });
                         offset = end;
-                        // 用第一个完成的进度作为显示进度
-                        const percent = (offset / file.size) * 100;
-                        row.setProgress(percent);
-
-                        if (offset < file.size) {
-                            // 小延迟避免阻塞
-                            setTimeout(sendNextChunk, 0);
-                        } else {
+                        row.setProgress((offset / file.size) * 100);
+                        if (offset < file.size) setTimeout(sendNextChunk, 0);
+                        else {
                             completedCount++;
                             if (completedCount === totalPeers) {
                                 row.setProgress(100);
@@ -749,27 +788,18 @@ html_content = '''<!DOCTYPE html>
                             }
                         }
                     };
-
-                    reader.onerror = () => {
-                        row.setError('读取失败');
-                        completedCount++;
-                    };
-
+                    reader.onerror = () => { row.setError('读取失败'); completedCount++; };
                     reader.readAsArrayBuffer(chunk);
                 }
-
                 sendNextChunk();
             });
-
             return true;
         }
 
-        // 拖拽 & 点击上传
         els.dropZone.ondragover = (e) => { e.preventDefault(); els.dropZone.classList.add('drag-over'); };
         els.dropZone.ondragleave = () => els.dropZone.classList.remove('drag-over');
         els.dropZone.ondrop = (e) => {
-            e.preventDefault();
-            els.dropZone.classList.remove('drag-over');
+            e.preventDefault(); els.dropZone.classList.remove('drag-over');
             Array.from(e.dataTransfer.files).forEach(f => sendFileToAll(f));
         };
         els.dropZone.onclick = () => els.fileInput.click();
@@ -778,26 +808,31 @@ html_content = '''<!DOCTYPE html>
             els.fileInput.value = '';
         };
 
-        // ============ 接收端 ============
+        // ============ 接收端连接 ============
         window.receiverConnect = function() {
             const room = els.receiverRoom.value.trim();
-            if (!room) {
-                setStatus(els.receiverStatus, '请输入房间号', 'error');
-                return;
-            }
+            const name = els.receiverName.value.trim() || '接收端';
+            if (!room) { setStatus(els.receiverStatus, '请输入房间号', 'error'); return; }
+            myNickname = name;
             cleanupPeer();
             currentRoom = room;
 
             els.receiverConnectBtn.disabled = true;
             els.receiverConnectBtn.textContent = '连接中...';
-            setStatus(els.receiverStatus, '正在连接...', 'waiting');
+            setStatus(els.receiverStatus, '正在连接房间...', 'waiting');
+            renderReceiverPeerList(null);
 
             peer = new Peer({
                 host: '0.peerjs.com',
                 port: 443,
                 secure: true,
                 path: '/',
-                config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] }
+                config: {
+                    iceServers: [
+                        { urls: 'stun:stun.l.google.com:19302' },
+                        { urls: 'stun:stun1.l.google.com:19302' },
+                    ]
+                }
             });
 
             peer.on('open', (myId) => {
@@ -805,14 +840,18 @@ html_content = '''<!DOCTYPE html>
                 activeConn = conn;
 
                 conn.on('open', () => {
+                    // 发送握手
+                    conn.send({ type: 'handshake', nickname: myNickname, role: 'receiver' });
                     els.receiverConnectBtn.disabled = false;
                     els.receiverConnectBtn.textContent = '⤓ 重新加入';
-                    setStatus(els.receiverStatus, '已连接发送端，等待文件传输', 'active');
-                    els.receiverConnInfo.classList.remove('hidden');
+                    setStatus(els.receiverStatus, '已连接，等待文件传输', 'active');
+                    els.receiverTip.style.display = 'none';
                 });
 
                 conn.on('data', (data) => {
-                    if (data.type === 'file-info') {
+                    if (data.type === 'handshake') {
+                        renderReceiverPeerList(data.nickname || '发送端', 'online');
+                    } else if (data.type === 'file-info') {
                         handleFileInfo(data);
                     } else if (data.type === 'file-chunk') {
                         handleFileChunk(data);
@@ -821,7 +860,7 @@ html_content = '''<!DOCTYPE html>
 
                 conn.on('close', () => {
                     setStatus(els.receiverStatus, '发送端已断开', 'error');
-                    els.receiverConnInfo.classList.add('hidden');
+                    renderReceiverPeerList(null);
                     activeConn = null;
                 });
 
@@ -829,25 +868,21 @@ html_content = '''<!DOCTYPE html>
                     setStatus(els.receiverStatus, '连接出错: ' + err.type, 'error');
                     els.receiverConnectBtn.disabled = false;
                     els.receiverConnectBtn.textContent = '⤓ 加入房间';
+                    renderReceiverPeerList(null);
                 });
             });
 
             peer.on('error', (err) => {
                 els.receiverConnectBtn.disabled = false;
                 els.receiverConnectBtn.textContent = '⤓ 加入房间';
-                if (err.type === 'peer-unavailable') {
-                    setStatus(els.receiverStatus, '房间不存在，请检查房间号', 'error');
-                } else if (err.type === 'network' || err.type === 'disconnected') {
-                    setStatus(els.receiverStatus, '网络连接失败', 'error');
-                } else {
-                    setStatus(els.receiverStatus, `错误: ${err.type}`, 'error');
-                }
+                if (err.type === 'peer-unavailable') setStatus(els.receiverStatus, '房间不存在，请检查房间号', 'error');
+                else if (err.type === 'network' || err.type === 'disconnected') setStatus(els.receiverStatus, '网络连接失败，无法打通 P2P', 'error');
+                else setStatus(els.receiverStatus, `错误: ${err.type}`, 'error');
             });
         };
 
         function handleFileInfo(data) {
             if (receivingMap.has(data.name)) return;
-
             const id = `rf_${++receiverFileCounter}`;
             const div = document.createElement('div');
             div.className = 'file-item';
@@ -864,42 +899,28 @@ html_content = '''<!DOCTYPE html>
                 <button class="save-btn" id="rbtn_${id}" disabled>接收中</button>
             `;
             els.receiverFileList.appendChild(div);
-
-            receivingMap.set(data.name, {
-                chunks: [],
-                receivedBytes: 0,
-                total: data.size,
-                mime: data.mime,
-                rowId: id,
-                completed: false,
-                blobUrl: null
-            });
+            receivingMap.set(data.name, { chunks: [], receivedBytes: 0, total: data.size, mime: data.mime, rowId: id, completed: false, blobUrl: null });
         }
 
         function handleFileChunk(data) {
             const entry = receivingMap.get(data.name);
             if (!entry || entry.completed) return;
-
             const chunkBuf = new Uint8Array(data.data);
             entry.chunks.push(chunkBuf);
             entry.receivedBytes += chunkBuf.byteLength;
-
             const percent = Math.min(100, (entry.receivedBytes / entry.total) * 100);
             const fill = document.getElementById(`rprog_${entry.rowId}`);
             if (fill) fill.style.width = percent + '%';
 
             if (entry.receivedBytes >= entry.total) {
-                // 合并 Blob
                 const blob = new Blob(entry.chunks, { type: entry.mime });
                 entry.blobUrl = URL.createObjectURL(blob);
                 entry.completed = true;
-
                 const btn = document.getElementById(`rbtn_${entry.rowId}`);
                 if (btn) {
                     btn.textContent = '💾 保存';
                     btn.disabled = false;
                     btn.classList.add('ready');
-                    // 绑定点击事件
                     btn.onclick = () => {
                         const a = document.createElement('a');
                         a.href = entry.blobUrl;
@@ -909,19 +930,12 @@ html_content = '''<!DOCTYPE html>
                         document.body.removeChild(a);
                     };
                 }
-
                 setStatus(els.receiverStatus, `「${data.name}」接收完成`, 'active');
-
-                // 清理内存引用（保留 chunks 直到保存，但标记可释放）
-                // 实际上 Blob 已经持有数据，可以清空 chunks 减少内存
                 entry.chunks = [];
             }
         }
 
-        // ============ 页面卸载时清理 ============
-        window.addEventListener('beforeunload', () => {
-            cleanupPeer();
-        });
+        window.addEventListener('beforeunload', () => { cleanupPeer(); });
 
     })();
     </script>
